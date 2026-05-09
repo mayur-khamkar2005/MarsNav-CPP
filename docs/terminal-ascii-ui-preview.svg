@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Terminal ASCII UI Preview</title>
+  <desc id="desc">A dark terminal preview showing the Mars rover ASCII map with fog of war, rover marker, and terrain symbols.</desc>
+  <rect width="960" height="600" fill="#111418"/>
+  <rect x="0" y="0" width="960" height="42" fill="#1c1f24"/>
+  <text x="24" y="27" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#9fb0c1">PROBLEMS</text>
+  <text x="124" y="27" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#ffffff">TERMINAL</text>
+  <text x="224" y="27" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#9fb0c1">PORTS</text>
+  <text x="300" y="27" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#9fb0c1">OUTPUT</text>
+  <text x="390" y="27" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#9fb0c1">DEBUG CONSOLE</text>
+  <line x1="124" y1="40" x2="190" y2="40" stroke="#f7f7f7" stroke-width="2"/>
+
+  <text x="28" y="76" font-family="Consolas, 'Courier New', monospace" font-size="17" fill="#f4f4f4">Autonomous Mars Rover Navigation - ASCII UI</text>
+  <text x="28" y="104" font-family="Consolas, 'Courier New', monospace" font-size="15" fill="#b8c7d5">TIME 6.4s | COORD 4.0,4.0 | CELL 4,4 | BATT 94.0% | STATE IDLE</text>
+  <text x="28" y="129" font-family="Consolas, 'Courier New', monospace" font-size="15" fill="#b8c7d5">LIDAR 1.7m | TILT 0.0deg | TARGET 4,4 | COMMAND delivered</text>
+  <text x="28" y="159" font-family="Consolas, 'Courier New', monospace" font-size="15" fill="#9fd3ff">Legend: R rover | T target | * path | # obstacle | . flat | ~ sand | ^ slope | S solar | ? unknown</text>
+
+  <g font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#f2f7ff">
+    <text x="28" y="202">| . . . . ~ ~ ~ ~ ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? |</text>
+    <text x="28" y="226">| . . . . ~ ~ ~ ~ ~ ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? |</text>
+    <text x="28" y="250">| . . . # . ~ ~ ~ ~ ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? |</text>
+    <text x="28" y="274">| # . # . . . ~ ~ ~ ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? |</text>
+    <text x="28" y="298">| . # . . </text>
+    <text x="130" y="298" fill="#59f27b" font-weight="700">R</text>
+    <text x="142" y="298"> . . ~ . ~ ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? |</text>
+    <text x="28" y="322">| . . # . . . . ~ ~ ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? |</text>
+    <text x="28" y="346">| . ^ . . . . . . ~ ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? |</text>
+    <text x="28" y="370">| ^ ^ . . . . . ~ ~ ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? |</text>
+    <text x="28" y="394">| ? ^ ^ . . . ~ . ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? |</text>
+    <text x="28" y="418">| ? ? ? ? . ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? |</text>
+    <text x="28" y="442">| ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? |</text>
+    <text x="28" y="466">| ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? |</text>
+    <text x="28" y="490">| ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? |</text>
+  </g>
+
+  <text x="28" y="538" font-family="Consolas, 'Courier New', monospace" font-size="17" fill="#f4f4f4">Ctrl+C to stop a long run. Use --telemetry for the old scrolling log mode.</text>
+  <text x="28" y="574" font-family="Consolas, 'Courier New', monospace" font-size="17" fill="#ffffff">Mission complete at target (4, 4).</text>
+</svg>
