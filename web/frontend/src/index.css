@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mars-900: #0b0f12;
+  --color-mars-800: #11161a;
+  --color-mars-700: #151b21;
+  --color-mars-600: #1a222b;
+  --color-mars-500: #2d3945;
+  --color-accent-blue: #58a6ff;
+  --color-accent-green: #4fd37d;
+  --color-accent-yellow: #f5c542;
+  --color-accent-red: #ff6b8a;
+}
+
+body {
+  background-color: var(--color-mars-900);
+  color: #f3f7fb;
+  font-family: sans-serif;
+}
+
+@utility glass {
+  background: rgba(21, 27, 33, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@utility glow {
+  box-shadow: 0 0 20px rgba(88, 166, 255, 0.15);
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@utility animate-pulse-ring {
+  animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes scan {
+  from { top: 0%; }
+  to { top: 100%; }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(88, 166, 255, 0.3), transparent);
+  animation: scan 4s linear infinite;
+  pointer-events: none;
+}

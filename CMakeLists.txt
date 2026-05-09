@@ -9,6 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(mars_rover
     src/CommandQueue.cpp
     src/ConsoleRenderer.cpp
+    src/HtmlRenderer.cpp
     src/main.cpp
     src/MapManager.cpp
     src/Navigation.cpp

@@ -61,6 +61,10 @@ public:
     /// @return Mission target coordinate when one has been assigned.
     std::optional<Point> missionTarget() const;
 
+    /// Returns the latest lidar scan for visualization.
+    /// @return Copy of the latest lidar scan.
+    LidarScan lidarScan() const;
+
 private:
     /// Returns the rover's current rounded grid cell.
     /// @return Current grid cell clamped to map bounds.
