@@ -1,5 +1,6 @@
 #include "CommandQueue.h"
 #include "ConsoleRenderer.h"
+#include "HtmlRenderer.h"
 #include "MapManager.h"
 #include "Rover.h"
 #include "Telemetry.h"
@@ -17,10 +18,18 @@
 
 namespace
 {
+/// Represents the selected runtime output mode.
+enum class OutputMode
+{
+    Ascii,
+    Telemetry,
+    Web
+};
+
 /// Stores command-line runtime options.
 struct RuntimeOptions
 {
-    bool asciiUi = true;
+    OutputMode outputMode = OutputMode::Ascii;
     Point target;
 };
 
@@ -80,11 +89,15 @@ RuntimeOptions readOptions(int argc, char** argv, int width, int height)
         const std::string argument = argv[index];
         if (argument == "--telemetry")
         {
-            options.asciiUi = false;
+            options.outputMode = OutputMode::Telemetry;
         }
         else if (argument == "--ascii")
         {
-            options.asciiUi = true;
+            options.outputMode = OutputMode::Ascii;
+        }
+        else if (argument == "--web")
+        {
+            options.outputMode = OutputMode::Web;
         }
         else
         {
@@ -122,13 +135,20 @@ int main(int argc, char** argv)
     commandQueue.enqueueTarget(0.0, target);
 
     ConsoleRenderer renderer(std::cout);
+    HtmlRenderer htmlRenderer("web/live.html");
     std::unique_ptr<TelemetryLogger> logger;
-    if (!options.asciiUi)
+    if (options.outputMode == OutputMode::Telemetry)
     {
         logger = std::make_unique<TelemetryLogger>([&rover]() {
             return rover->telemetry();
         }, std::cout, std::chrono::milliseconds(100));
         logger->start();
+    }
+    else if (options.outputMode == OutputMode::Web)
+    {
+        htmlRenderer.render(*map, *rover, target, !commandQueue.empty());
+        std::cout << "Web dashboard is updating at: " << htmlRenderer.outputPath().string() << std::endl;
+        std::cout << "Open that file in your browser while this simulation runs." << std::endl;
     }
 
     bool deliveredMission = false;
@@ -146,9 +166,13 @@ int main(int argc, char** argv)
         }
 
         rover->update(deltaTimeSeconds, simulationTime);
-        if (options.asciiUi)
+        if (options.outputMode == OutputMode::Ascii)
         {
             renderer.render(*map, *rover, target, !commandQueue.empty());
+        }
+        else if (options.outputMode == OutputMode::Web)
+        {
+            htmlRenderer.render(*map, *rover, target, !commandQueue.empty());
         }
 
         if (deliveredMission && commandQueue.empty() && rover->missionComplete())
@@ -170,7 +194,7 @@ int main(int argc, char** argv)
         logger->stop();
     }
 
-    if (options.asciiUi)
+    if (options.outputMode == OutputMode::Ascii)
     {
         std::cout << std::endl;
     }

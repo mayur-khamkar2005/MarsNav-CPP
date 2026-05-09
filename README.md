@@ -53,6 +53,18 @@ Run a longer mission:
 .\build\mars_rover.exe 28 18
 ```
 
+Run the browser visual dashboard:
+
+```powershell
+.\build\mars_rover.exe --web 28 18
+```
+
+Then open:
+
+```text
+web/live.html
+```
+
 If your CMake generator creates a Visual Studio `Release` folder, run:
 
 ```powershell
@@ -109,6 +121,29 @@ Old scrolling telemetry mode:
 .\build\mars_rover.exe --telemetry 28 18
 ```
 
+## Browser Visual Dashboard
+
+The project now includes a dependency-free browser dashboard. It generates a self-refreshing file at `web/live.html`, so no SFML, SDL2, Node.js, or web server is required.
+
+Start the simulation in web mode:
+
+```powershell
+.\build\mars_rover.exe --web 28 18
+```
+
+Open `web/live.html` in your browser while the simulation is running. The page refreshes automatically as the C++ program writes new frames.
+
+The dashboard shows:
+
+- Colored terrain grid.
+- Fog-of-war cells.
+- Rover marker.
+- Mission target marker.
+- Smoothed planned path.
+- Lidar rays.
+- Battery bar.
+- FSM state, coordinate, tilt, and command status.
+
 ## System Architecture
 
 ```mermaid
@@ -121,6 +156,7 @@ flowchart LR
     Sensors --> Map
     Nav --> Map
     Rover --> UI["ConsoleRenderer<br/>ASCII Dashboard"]
+    Rover --> Web["HtmlRenderer<br/>Browser Dashboard"]
     Rover --> Telemetry["TelemetryLogger<br/>Optional Log Mode"]
 ```
 
@@ -151,7 +187,7 @@ sequenceDiagram
     participant Sensors
     participant Map as MapManager
     participant Nav as Navigation
-    participant UI as ConsoleRenderer
+    participant UI as ConsoleRenderer / HtmlRenderer
 
     User->>Queue: target x,y
     Queue-->>Rover: deliver after 3s
@@ -208,7 +244,9 @@ f(n) = g(n) + h(n)
 - `h(n)` is Euclidean distance to the target.
 - Movement supports 8 directions, including diagonals.
 - Parent pointers rebuild the final route from goal to start.
-- If a newly visible obstacle intersects the current path, the rover calls `replanPath()`.
+- Risk-aware scoring adds extra cost for unknown cells, visible slopes, and visible obstacle proximity.
+- Line-of-sight smoothing removes unnecessary zig-zag waypoints after the raw A* path is found.
+- If a newly visible obstacle intersects the current smoothed path segment, the rover calls `replanPath()`.
 
 ### `SensorSuite`
 
@@ -255,6 +293,15 @@ Files:
 
 The renderer clears and redraws the terminal dashboard every simulation tick. It displays the current time, rover coordinate, grid cell, battery, FSM state, lidar minimum distance, tilt, command status, terrain, fog-of-war, and remaining planned path.
 
+### `HtmlRenderer`
+
+Files:
+
+- `include/HtmlRenderer.h`
+- `src/HtmlRenderer.cpp`
+
+The HTML renderer writes a self-refreshing browser dashboard to `web/live.html`. It draws the map as SVG, including terrain colors, fog-of-war, rover position, target, lidar rays, and the smoothed planned path.
+
 ### `CommandQueue`
 
 Files:
@@ -294,6 +341,7 @@ space_test/
 |-- include/
 |   |-- CommandQueue.h
 |   |-- ConsoleRenderer.h
+|   |-- HtmlRenderer.h
 |   |-- MapManager.h
 |   |-- Navigation.h
 |   |-- Rover.h
@@ -303,6 +351,7 @@ space_test/
 |-- src/
 |   |-- CommandQueue.cpp
 |   |-- ConsoleRenderer.cpp
+|   |-- HtmlRenderer.cpp
 |   |-- main.cpp
 |   |-- MapManager.cpp
 |   |-- Navigation.cpp
@@ -335,3 +384,11 @@ If the terminal keeps refreshing, that is expected in ASCII UI mode. Use telemet
 ```powershell
 .\build\mars_rover.exe --telemetry 4 4
 ```
+
+If you want the visual dashboard instead of terminal refreshes:
+
+```powershell
+.\build\mars_rover.exe --web 4 4
+```
+
+Then open `web/live.html`.

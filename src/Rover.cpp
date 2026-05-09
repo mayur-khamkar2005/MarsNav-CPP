@@ -179,6 +179,13 @@ std::optional<Point> Rover::missionTarget() const
     return missionTarget_;
 }
 
+/// Returns the latest lidar scan for visualization.
+/// @return Copy of the latest lidar scan.
+LidarScan Rover::lidarScan() const
+{
+    return lastScan_;
+}
+
 /// Returns the rover's current rounded grid cell.
 /// @return Current grid cell clamped to map bounds.
 Point Rover::currentCell() const
